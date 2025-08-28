@@ -1,0 +1,34 @@
+Month 1:-
+•	Snort installation & setup:-
+We can install the snort use this command - sudo apt install snort
+ 
+ 
+Snort install and setup successfully.
+Set Up Rules
+Firstly we can open the configuration file snort.lua and add the rules:
+ 
+•	Traffic monitoring and alert generation:-
+Run Snort++ in Fast Alert Mode to use this command - sudo snort -c /etc/snort/snort.lua -i eth0 -A alert_fast
+Explanation :-
+-c points to config file
+-i eth0 is your monitored network interface
+-A alert_fast enables real-time console alerts
+ 
+•	Simulated Attack and Alert Analysis:-
+Simulate an ICMP Ping Attack
+From another machine or localhost
+ 
+Alert massage:
+ 
+
+•	Understanding Snort Rules:-
+Sample Rule for ICMP
+Add this rule in /etc/snort/rules/local.rules
+ 
+Explanation:-
+alert = action
+icmp any any -> any any = protocol + source + destination
+msg = alert message
+sid = rule ID
+
+
